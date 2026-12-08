@@ -43,7 +43,7 @@ public class TaskService {
         if (updates.getTitle() != null && !updates.getTitle().isBlank()) {
             existing.setTitle(updates.getTitle());
         }
-        existing.setDone(updates.getDone());
+        existing.setDone(updates.isDone());
         return taskRepository.save(existing);
     }
 

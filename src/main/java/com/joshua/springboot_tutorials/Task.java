@@ -1,18 +1,41 @@
 package com.joshua.springboot_tutorials;
 
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "tasks")
 public class Task {
+
+    public enum Priority {
+        LOW, MEDIUM, HIGH
+    }
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private  String title;
+
+    private String title;
     private boolean done;
+    private LocalDateTime dueDate;
 
-    public Task(){}
+    @Enumerated(EnumType.STRING)
+    private Priority priority = Priority.MEDIUM;
 
-    public Long getId(){return id;}
-    public Long setId(Long id){return this.id = id;}
+    public Task() {}
 
-    public String getTitle(){return title;}
-    public String setTitle(String title){return this.title = title;}
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public boolean getDone(){return done;}
-    public boolean isDone(boolean done ){return this.done = done;}
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+
+    public boolean isDone() { return done; }
+    public void setDone(boolean done) { this.done = done; }
+
+    public LocalDateTime getDueDate() { return dueDate; }
+    public void setDueDate(LocalDateTime dueDate) { this.dueDate = dueDate; }
+
+    public Priority getPriority() { return priority; }
+    public void setPriority(Priority priority) { this.priority = priority; }
 }
